@@ -26,8 +26,13 @@ def validate(text):
         raise ValueError("excuse must not have padding at either end")
     if "\n" in text or "\r" in text:
         raise ValueError("excuse must stay on a single line")
-    if sum(text.count(mark) for mark in ENDINGS) != 1:
-        raise ValueError("excuse must contain exactly one sentence ending")
+    # Count every full stop, bang and question mark: a second ending
+    # would mean a second sentence, and the brief allows only one.
+    endings_found = sum(text.count(mark) for mark in ENDINGS)
+    if endings_found != 1:
+        raise ValueError(
+            f"excuse needs exactly one sentence ending, found {endings_found}"
+        )
     if not text.endswith(ENDINGS):
         raise ValueError("excuse must finish with . ! or ?")
     text.encode("utf-8")
